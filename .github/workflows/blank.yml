@@ -1,0 +1,11 @@
+#name: Discord Welcome Webhook
+on: [push]
+jobs:
+  send-welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Message to Discord
+        uses: tsickert/discord-webhook@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          content: "Olá Boas-vindas! :3"
